@@ -39,7 +39,7 @@ spec:
                   name: kitchenowl-oidc
                   key: client-secret
             - name: DISABLE_USERNAME_PASSWORD_LOGIN
-              value: "true"
+              value: "false"
           volumeMounts:
             - name: data
               mountPath: /data
