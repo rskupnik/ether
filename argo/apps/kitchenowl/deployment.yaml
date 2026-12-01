@@ -14,6 +14,7 @@ spec:
     metadata:
       labels:
         app: kitchenowl
+        app.kubernetes.io/name: kitchenowl
     spec:
       containers:
         - name: kitchenowl
