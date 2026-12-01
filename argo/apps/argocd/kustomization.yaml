@@ -67,3 +67,4 @@ resources:
   - apps/isponsorblocktv.yaml
   - apps/vikunja.yaml
   - apps/reflector.yaml
+  - apps/kitchenowl.yaml

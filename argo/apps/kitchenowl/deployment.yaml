@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: kitchenowl
-          image: tombursch/kitchenowl:latest
+          image: tombursch/kitchenowl:v0.9.1
           ports:
             - name: http
               containerPort: 8080
