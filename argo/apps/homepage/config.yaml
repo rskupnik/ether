@@ -98,6 +98,11 @@ data:
           href: https://id.myzopotamia.dev/
           app: pocket-id
           namespace: pocket-id
+      - KitchenOwl:
+          icon: kitchenowl.png
+          href: https://shopping.myzopotamia.dev/
+          app: kitchenowl
+          namespace: kitchenowl
       - Forgejo:
           icon: forgejo.png
           href: https://forgejo.myzopotamia.dev/
