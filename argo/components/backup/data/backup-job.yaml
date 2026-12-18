@@ -52,6 +52,9 @@ spec:
 
                     trap - EXIT
 
+                    echo "Scaling up"
+                    kubectl scale deploy ${DEPLOYMENT_NAME} --replicas=1
+
                     if [ "$exit_code" -eq 0 ]; then
                       notify success "Data backup completed: ${DESTINATION_PATH}"
                     else
@@ -111,10 +114,7 @@ spec:
                     --keep-weekly 4 \
                     --keep-monthly 6 \
                     --prune
-
-                  echo "Scaling up"
-                  kubectl scale deploy ${DEPLOYMENT_NAME} --replicas=1
-
+                    
                   echo "Backup complete."
               envFrom:
                 - secretRef:
