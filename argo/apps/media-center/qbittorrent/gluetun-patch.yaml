@@ -69,17 +69,6 @@ spec:
             # The project recommends no more often than every 15 days.
             - name: UPDATER_PERIOD
               value: "720h"
-            
-            - name: BLOCK_MALICIOUS
-              value: "off"
-            - name: BLOCK_ADS
-              value: "off"
-            - name: BLOCK_SURVEILLANCE
-              value: "off"
-            - name: DNS_UPSTREAM_RESOLVERS
-              value: cloudflare
-            - name: DNS_UPSTREAM_RESOLVER_TYPE
-              value: dot
 
           volumeMounts:
             - name: tun
