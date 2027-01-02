@@ -13,6 +13,7 @@ resources:
   - backup/rbac.yaml
 
 components:
+  - ../../components/backup/ssh
   - ../../components/tls-ingress
   - ../../components/ntfy-token
 

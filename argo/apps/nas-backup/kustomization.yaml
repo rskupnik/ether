@@ -1,5 +1,8 @@
 namespace: nas-backup
 
+components:
+  - ../../components/backup/ssh
+
 resources:
   - storage.yaml
   - backup-job.yaml

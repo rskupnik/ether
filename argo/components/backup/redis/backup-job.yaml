@@ -81,12 +81,11 @@ spec:
                     --rdb /tmp/dump.rdb
 
                   echo "Ensuring target directory exists..."
-                  ssh -i /ssh-keys/offsite -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-                    pi@192.168.178.69 "mkdir -p /mnt/backup/${DB_PATH}/redis"
+                  ssh -F /etc/backup-ssh/config pi@192.168.178.69 "mkdir -p /mnt/backup/${DB_PATH}/redis"
 
                   echo "Sending Redis dump to remote host..."
                   rsync -av \
-                    -e "ssh -i /ssh-keys/offsite -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null" \
+                    -e "ssh -F /etc/backup-ssh/config" \
                     /tmp/dump.rdb \
                     pi@192.168.178.69:/mnt/backup/${DB_PATH}/redis/
 
@@ -107,8 +106,14 @@ spec:
               volumeMounts:
                 - name: ssh-keys
                   mountPath: /ssh-keys
+                - name: offsite-ssh-config
+                  mountPath: /etc/backup-ssh
+                  readOnly: true
           volumes:
             - name: ssh-keys
               secret:
                 secretName: ssh-keys
                 defaultMode: 0600
+            - name: offsite-ssh-config
+              configMap:
+                name: offsite-ssh-config

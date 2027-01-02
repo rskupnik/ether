@@ -1,0 +1,8 @@
+Host *
+    BatchMode yes
+    IdentityFile /ssh-keys/offsite
+    IdentitiesOnly yes
+    StrictHostKeyChecking yes
+    UserKnownHostsFile /etc/backup-ssh/known_hosts
+    GlobalKnownHostsFile none
+    UpdateHostKeys no

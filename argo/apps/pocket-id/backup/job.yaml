@@ -32,7 +32,7 @@ spec:
                   REMOTE_BASE="/mnt/backup"
                   REMOTE_DIR="${REMOTE_BASE}/pocket-id"
                   MARKER="${REMOTE_BASE}/.THIS_IS_THE_BACKUP_DISK"
-                  SSH_OPTS="-i ${SSH_KEY} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null"
+                  SSH_OPTS="-F /etc/backup-ssh/config"
                   BACKUP="/tmp/pocket-id.zip"
 
                   notify() {

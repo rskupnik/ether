@@ -10,6 +10,7 @@ generatorOptions:
   disableNameSuffixHash: true
 
 components:
+  - ../../components/backup/ssh
   - ../../components/ntfy-token
   - ../../components/tls-ingress
   - ../../components/backup/db
